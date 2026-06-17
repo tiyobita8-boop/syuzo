@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>今日のシューゾー名言</title>
+
+<style>
+body{
+    margin:0;
+    font-family:"Yu Gothic","Meiryo",sans-serif;
+    background:linear-gradient(135deg,#ff6b35,#ffb347);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.container{
+    width:90%;
+    max-width:900px;
+    background:white;
+    border-radius:20px;
+    padding:30px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.2);
+    text-align:center;
+}
+
+h1{
+    color:#ff5722;
+    margin-bottom:20px;
+}
+
+button{
+    background:#ff5722;
+    color:white;
+    border:none;
+    padding:15px 30px;
+    font-size:18px;
+    border-radius:10px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#e64a19;
+    transform:scale(1.05);
+}
+
+.quote-box{
+    margin-top:30px;
+    padding:25px;
+    background:#fff3e0;
+    border-left:8px solid #ff5722;
+    border-radius:10px;
+    min-height:150px;
+}
+
+.quote-number{
+    font-size:20px;
+    color:#ff5722;
+    font-weight:bold;
+    margin-bottom:10px;
+}
+
+.quote{
+    font-size:28px;
+    font-weight:bold;
+    color:#333;
+    line-height:1.6;
+}
+
+.sub{
+    margin-top:15px;
+    font-size:18px;
+    color:#666;
+}
+
+.footer{
+    margin-top:20px;
+    color:#999;
+    font-size:14px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>🔥 今日のシューゾー名言 🔥</h1>
+
+    <button onclick="showQuote()">
+        今日のシューゾーの名言を見る
+    </button>
+
+    <div class="quote-box">
+        <div class="quote-number" id="number">
+            ボタンを押してください
+        </div>
+
+        <div class="quote" id="quote">
+            修造さんがあなたを待っています🔥
+        </div>
+
+        <div class="sub" id="sub">
+        </div>
+    </div>
+
+    <div class="footer">
+        松岡修造 名言ランダム応援アプリ
+    </div>
+</div>
+
+<script>
+
+const quotes = [
+
+{n:"①",q:"諦めんなよ！",s:"どうしてそこでやめるんだ、そこで！"},
+{n:"②",q:"崖っぷちありがとう！",s:"崖っぷちは最高のチャンスだ。"},
+{n:"③",q:"本気になれば自分が変わる。本気になれば全てが変わる。",s:""},
+{n:"④",q:"人の弱点を見つける天才よりも、人を褒める天才がいい。",s:""},
+{n:"⑤",q:"君が次に叩く1回で、壁は打ち破れるかもしれないんだ。",s:""},
+{n:"⑥",q:"ミスをすることは悪いことじゃない。上達するためには必要なものだ。",s:""},
+{n:"⑦",q:"ただし、同じミスはしないこと。",s:""},
+{n:"⑧",q:"褒め言葉よりも苦言に感謝。",s:""},
+{n:"⑨",q:"反省はしろ！後悔はするな！",s:""},
+{n:"⑩",q:"プレッシャーを感じられることは幸せなことだ。",s:""},
+{n:"⑪",q:"一所懸命生きていれば、不思議なことに疲れない。",s:""},
+{n:"⑫",q:"無理と言うのが無理。",s:""},
+{n:"⑬",q:"君ならできる。",s:""},
+{n:"⑭",q:"失敗はダメじゃない。失敗してこそ自分が見えてくる。",s:""},
+{n:"⑮",q:"悩みん坊、万歳！",s:""},
+{n:"⑯",q:"三日坊主OK！",s:""},
+{n:"⑰",q:"気にすんなよ。くよくよすんなよ。大丈夫、どうにかなるって。",s:""},
+{n:"⑱",q:"最高のパフォーマンスは必ずしも全力投球からは生まれない。",s:""},
+{n:"⑲",q:"つもりは積もっていかない。",s:""},
+{n:"⑳",q:"『やってられない』と思ったら、『でも俺頑張ってるよな』と言ってみて。",s:""},
+{n:"21",q:"人もテニスも、ラブから始まる。",s:"愛情や好きという気持ちが原点。"},
+{n:"22",q:"100回叩くと壊れる壁がある。みんな何回で壊れるかわからないから、90回でやめてしまう。",s:"あと一歩の継続の大切さ。"},
+{n:"23",q:"人は完璧を求める。しかし完璧だと思った時から全てがやり直しになる。",s:"成長を止めない姿勢。"},
+{n:"24",q:"チャンスをピンチにするな！",s:"逆境の見方を変える言葉。"},
+{n:"25",q:"予想外の人生になっても、そのとき幸せだったらいいんじゃないかな。",s:"人生は計画通りだけが正解ではない。"},
+{n:"26",q:"過去のことを思っちゃダメ。未来のことも思っちゃダメ。今ここを生きるんだ。",s:"今この瞬間への集中。"},
+{n:"27",q:"ビリはトップだ！",s:"最下位は伸びしろNo.1。"},
+{n:"28",q:"トップは最初から狙わない。",s:"まず一歩ずつ積み上げる。"},
+{n:"29",q:"苦しいか？ 修造！ 笑え！",s:"苦しい時ほど表情を変える。"},
+{n:"30",q:"何を言われてもイライラしなーい。",s:"感情を相手に支配させない。"},
+{n:"31",q:"僕はただ明るいだけ。そして神経質なところがある。でもそれが僕だ。",s:"欠点も含めて自分。"},
+{n:"32",q:"みんな！！竹になろう！！",s:"しなやかさこそ強さ。"},
+{n:"33",q:"僕の生きがいは応援です。",s:"応援には人を変える力がある。"},
+{n:"34",q:"自分を信じることが、最初の一歩だ。",s:"行動の前に自己信頼。"},
+{n:"35",q:"失敗は次への扉を開ける鍵だ。",s:"失敗は終わりではなく入口。"},
+{n:"36",q:"迷ったら、ツライ道を選べ。",s:"楽な道より成長する道。"},
+{n:"37",q:"日記を書いて読み返せ。",s:"自分の成長の証拠になる。"},
+{n:"38",q:"一番になると言ったなら、まず形から入れ。",s:"先に理想の姿勢をつくる。"},
+{n:"39",q:"世界一の選手と話せ。",s:"環境と基準を上げる。"},
+{n:"40",q:"とことん聞き続ける。",s:"表面的な答えで終わらせない。"}
+];
+
+function showQuote(){
+
+    const random =
+        quotes[Math.floor(Math.random()*quotes.length)];
+
+    document.getElementById("number").textContent =
+        "名言 " + random.n;
+
+    document.getElementById("quote").textContent =
+        random.q;
+
+    document.getElementById("sub").textContent =
+        random.s;
+}
+
+</script>
+
+</body>
+</html>
